@@ -5,7 +5,9 @@ export const SHORTCUTS_KEY = 'qtab-shortcuts';
 
 export const DEFAULT_SETTINGS = {
   engine: 'google',
+  layoutStyle: 'classic',
   clockScale: 1,
+  iconScale: 1,
   blurScale: 99,
 };
 

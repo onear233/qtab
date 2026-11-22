@@ -9,5 +9,13 @@
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "qtab@example.com",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
   "permissions": []
 }
