@@ -797,6 +797,7 @@ body.layout-tiles #shortcuts {
   grid-auto-rows: calc(44px * var(--icon-scale, 1));
   grid-auto-flow: dense;
   gap: 6px;
+  min-height: calc(44px * var(--icon-scale, 1));
 }
 
 .tile {

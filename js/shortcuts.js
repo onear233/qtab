@@ -673,8 +673,11 @@ function handleDragHover(clientX, clientY) {
     if (!dragged || !target) return;
     if (dragged.node.type === 'folder' && locate(targetId, [dragged.node])) return;
 
-    // 经典模式下悬停在已展开文件夹的空白内容区时，放入该文件夹内部
-    if (targetCard.classList.contains('folder-card') && hit.closest('.folder-body')) {
+    // 经典模式或磁贴子文件夹：悬停在已展开文件夹的空白内容区时，放入该文件夹内部
+    if (
+      (targetCard.classList.contains('folder-card') && hit.closest('.folder-body')) ||
+      (targetCard.classList.contains('tile-folder-wrap') && hit.closest('.tile-subgrid'))
+    ) {
       if (dragged.parentId !== targetId && renderWithFlip(() => moveNode(draggingId, targetId))) {
         lastLiveSwapAt = Date.now();
       }
@@ -753,6 +756,9 @@ function finishPointerDrag() {
 
 document.addEventListener('pointerup', finishPointerDrag);
 document.addEventListener('pointercancel', finishPointerDrag);
+
+// 阻止浏览器对 <a> 链接触发原生拖拽，避免劫持自定义 Pointer 拖拽
+rootEl.addEventListener('dragstart', (e) => e.preventDefault());
 
 // 拖动刚结束时阻止 <a> 链接或文件夹触发点击
 rootEl.addEventListener(
